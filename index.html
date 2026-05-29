@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Rael — Content Creator, Builder & Streamer"/>
+  <title>Rael — Creative Portfolio</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <!-- Poppins: clean, modern sans-serif as requested -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+
+  <!-- SimpleLightbox CSS (lightweight, ~4 KB) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simplelightbox@2.14.2/dist/simple-lightbox.min.css"/>
+
+  <style>
+    /* ════════════════════════════════════════════
+       DESIGN TOKENS
+    ════════════════════════════════════════════ */
+    :root {
+      --white:   #ffffff;
+      --off:     #f8f8f6;
+      --light:   #f2f1ee;
+      --border:  #e8e6e1;
+      --mid:     #b0aca4;
+      --text:    #1a1917;
+      --muted:   #6b6760;
+      --accent:  #1a1917;
+      --accent2: #4a6cf7;
+      --radius:  10px;
+      --ease:    cubic-bezier(0.22,1,0.36,1);
+      --shadow:  0 2px 16px rgba(0,0,0,0.07);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+    }
+
+    /* ════════════════════════════════════════════
+       RESET & BASE
+    ════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ════════════════════════════════════════════
+       SCROLL REVEAL UTILITY
+    ════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 0.1s; }
+    .reveal.d2 { transition-delay: 0.18s; }
+    .reveal.d3 { transition-delay: 0.26s; }
+    .reveal.d4 { transition-delay: 0.34s; }
+    .reveal.d5 { transition-delay: 0.42s; }
+
+    /* ════════════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════════════ */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 5vw;
+      background: rgba(255,255,255,0);
+      transition: background 0.4s, box-shadow 0.4s, padding 0.4s;
+    }
+    #nav.solid {
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 1px 0 var(--border);
+      padding-top: 1rem; padding-bottom: 1rem;
+    }
+    .nav-brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .nav-brand span { color: var(--accent2); }
+    .nav-links {
+      display: flex; gap: 2.5rem; align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      position: relative;
+      transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; width: 0; height: 2px;
+      background: var(--accent2);
+      border-radius: 2px;
+      transition: width 0.3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: 0.55rem 1.25rem;
+      background: var(--text);
+      color: var(--white) !important;
+      border-radius: 100px;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      transition: background 0.25s, transform 0.25s var(--ease), box-shadow 0.25s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--accent2) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(74,108,247,0.3) !important;
+    }
+
+    /* hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: transform 0.35s var(--ease), opacity 0.25s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-drawer {
+      display: none; flex-direction: column;
+      position: fixed; top: 0; right: 0; bottom: 0; width: 72vw; max-width: 300px;
+      background: var(--white); border-left: 1px solid var(--border);
+      padding: 5.5rem 2rem 2rem;
+      z-index: 899;
+      transform: translateX(110%);
+      transition: transform 0.4s var(--ease);
+      gap: 0.25rem;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .mobile-drawer a {
+      font-size: 1.4rem; font-weight: 600;
+      color: var(--muted); padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .mobile-drawer a:hover { color: var(--text); }
+    .scrim {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.3); z-index: 898;
+      opacity: 0; transition: opacity 0.35s;
+    }
+    .scrim.open { opacity: 1; }
+
+    /* ════════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 5vw 5rem;
+      background: var(--off);
+      position: relative; overflow: hidden;
+    }
+    /* Subtle grid background */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.55;
+    }
+    /* Blue accent blob */
+    #hero::after {
+      content: '';
+      position: absolute; top: -10%; right: -5%;
+      width: 55vw; max-width: 700px; aspect-ratio: 1;
+      background: radial-gradient(circle, rgba(74,108,247,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; max-width: 780px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s var(--ease) forwards;
+    }
+    .hero-badge-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+      50%      { box-shadow: 0 0 0 6px rgba(34,197,94,0.05); }
+    }
+    h1.hero-title {
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.35s var(--ease) forwards;
+    }
+    h1.hero-title em {
+      font-style: normal;
+      color: var(--accent2);
+    }
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.85;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s var(--ease) forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.65s var(--ease) forwards;
+    }
+
+    /* ─── Buttons ─── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem; font-weight: 600;
+      border: none; border-radius: 100px; cursor: pointer;
+      padding: 0.8rem 1.8rem;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s, background 0.25s, color 0.25s;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark {
+      background: var(--text); color: var(--white);
+    }
+    .btn-dark:hover {
+      background: var(--accent2);
+      box-shadow: 0 8px 24px rgba(74,108,247,0.3);
+    }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* hero scroll indicator */
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      opacity: 0; animation: fadeUp 1s 1.1s var(--ease) forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.6rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--mid);
+    }
+    .scroll-mouse {
+      width: 22px; height: 34px;
+      border: 1.5px solid var(--mid); border-radius: 12px;
+      display: flex; justify-content: center; padding-top: 5px;
+    }
+    .scroll-wheel {
+      width: 3px; height: 6px;
+      background: var(--mid); border-radius: 2px;
+      animation: scrollWheel 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollWheel {
+      0%   { opacity: 1; transform: translateY(0); }
+      80%  { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 0; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* hero stats strip */
+    .hero-stats {
+      display: flex; gap: 3rem; flex-wrap: wrap;
+      padding: 2rem 5vw;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-size: 1.9rem; font-weight: 700;
+      letter-spacing: -0.04em; color: var(--text);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem; font-weight: 500;
+      color: var(--mid); margin-top: 0.2rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* ════════════════════════════════════════════
+       SECTION SHARED
+    ════════════════════════════════════════════ */
+    section { padding: 6rem 5vw; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1rem; font-weight: 300;
+      color: var(--muted); max-width: 520px; line-height: 1.85;
+    }
+
+    /* ════════════════════════════════════════════
+       ABOUT
+    ════════════════════════════════════════════ */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-box {
+      aspect-ratio: 4/5;
+      background: var(--light);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .about-placeholder-inner {
+      display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+      color: var(--mid);
+    }
+    .about-placeholder-inner svg { width: 36px; height: 36px; stroke: var(--border); }
+    .about-placeholder-inner span { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; }
+    /* Floating badge on photo */
+    .about-badge {
+      position: absolute; bottom: 1.5rem; right: -1.5rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 0.65rem;
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+    @keyframes floatBadge {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+    .badge-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(74,108,247,0.1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .badge-icon svg { width: 16px; height: 16px; stroke: var(--accent2); }
+    .badge-text strong { display: block; font-size: 0.82rem; font-weight: 600; }
+    .badge-text span { font-size: 0.68rem; color: var(--muted); }
+
+    .about-text { padding-top: 0.5rem; }
+    .about-text p { color: var(--muted); font-weight: 300; margin-bottom: 1.25rem; line-height: 1.9; }
+    .about-chips {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .chip {
+      padding: 0.35rem 0.85rem;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.75rem; font-weight: 500;
+      color: var(--muted);
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .chip:hover { background: var(--text); border-color: var(--text); color: var(--white); }
+
+    /* ════════════════════════════════════════════
+       GALLERY
+    ════════════════════════════════════════════ */
+    #gallery { background: var(--off); }
+    .gallery-header {
+      max-width: 1100px; margin: 0 auto 3rem;
+      display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .gallery-filter {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 0.4rem 1rem;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 100px; font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem; font-weight: 500; color: var(--muted);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--text); border-color: var(--text); color: var(--white);
+    }
+    .filter-btn:hover { transform: translateY(-1px); }
+
+    /*
+    ══════════════════════════════════════════════════
+    GALLERY GRID — HOW TO ADD / SWAP IMAGES
+    ══════════════════════════════════════════════════
+    1. Put image files in an "images/" folder next to index.html.
+    2. Find a .gallery-card below.
+    3. Set href="images/your-full.jpg" on the <a> tag (lightbox src).
+    4. Set src="images/your-full.jpg" on the <img> tag (thumbnail).
+    5. Set data-filter="category" to group items (must match a filter btn).
+    6. Update data-caption="…" for the lightbox caption.
+    7. To add more cards, duplicate a .gallery-card block.
+    ══════════════════════════════════════════════════
+    */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .gallery-card {
+      position: relative; border-radius: var(--radius);
+      overflow: hidden; background: var(--light);
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+      display: block; /* <a> tag */
+      transition: opacity 0.35s, transform 0.35s;
+    }
+    .gallery-card.wide { grid-column: span 2; aspect-ratio: 16/9; }
+    .gallery-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.55s var(--ease), filter 0.35s;
+      filter: brightness(0.95);
+    }
+    .gallery-card:hover img { transform: scale(1.05); filter: brightness(1.02); }
+    .gallery-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,25,23,0.65) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      display: flex; align-items: flex-end; padding: 1.1rem;
+    }
+    .gallery-card:hover .gallery-card-overlay { opacity: 1; }
+    .gallery-card-caption {
+      font-size: 0.78rem; font-weight: 600;
+      color: #fff; letter-spacing: 0.02em;
+    }
+    .gallery-zoom {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%) scale(0.7);
+      opacity: 0;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.35s var(--ease), opacity 0.35s;
+    }
+    .gallery-zoom svg { width: 16px; height: 16px; stroke: #fff; }
+    .gallery-card:hover .gallery-zoom { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+
+    /* placeholder tile */
+    .gallery-placeholder-tile {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.5rem; color: var(--mid);
+      background: var(--light);
+    }
+    .gallery-placeholder-tile svg { width: 28px; height: 28px; stroke: var(--border); }
+    .gallery-placeholder-tile span { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.06em; }
+
+    /* hide filtered items */
+    .gallery-card.hidden {
+      opacity: 0; pointer-events: none;
+      transform: scale(0.96);
+    }
+
+    /* ════════════════════════════════════════════
+       SERVICES / FEATURES (bonus section)
+    ════════════════════════════════════════════ */
+    #services { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px; margin: 3rem auto 0;
+    }
+    .service-card {
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--white);
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.35s var(--ease);
+    }
+    .service-card:hover {
+      border-color: rgba(74,108,247,0.3);
+      box-shadow: 0 8px 32px rgba(74,108,247,0.08);
+      transform: translateY(-4px);
+    }
+    .service-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: rgba(74,108,247,0.08);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+      transition: background 0.3s;
+    }
+    .service-card:hover .service-icon { background: rgba(74,108,247,0.15); }
+    .service-icon svg { width: 20px; height: 20px; stroke: var(--accent2); }
+    .service-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .service-card p { font-size: 0.85rem; color: var(--muted); font-weight: 300; line-height: 1.8; }
+
+    /* ════════════════════════════════════════════
+       CONTACT
+    ════════════════════════════════════════════ */
+    #contact { background: var(--off); }
+    .contact-wrap {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.3fr;
+      gap: 5rem; align-items: start;
+    }
+    .contact-info-block { padding-top: 0.5rem; }
+    .contact-info-block .section-sub { margin-bottom: 2.5rem; }
+    .contact-detail { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 0.9rem;
+    }
+    .ci-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ci-icon svg { width: 16px; height: 16px; stroke: var(--accent2); }
+    .ci-label { font-size: 0.67rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
+    .ci-value { font-size: 0.9rem; color: var(--text); font-weight: 400; }
+
+    /* form card */
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1rem; }
+    .form-group label {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.04em; color: var(--text);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem; font-weight: 300;
+      color: var(--text);
+      background: var(--off);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--mid); }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--accent2);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(74,108,247,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: var(--white); }
+    .hp { position: absolute; left: -9999px; top: -9999px; }
+
+    .form-footer { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .btn-submit {
+      padding: 0.85rem 2rem;
+      font-size: 0.85rem;
+    }
+    .form-note {
+      font-size: 0.72rem; color: var(--mid); font-weight: 400;
+      display: flex; align-items: center; gap: 0.35rem;
+    }
+    .form-note svg { width: 13px; height: 13px; stroke: var(--mid); }
+
+    .form-status {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.82rem; font-weight: 500;
+      margin-bottom: 1rem; display: none;
+    }
+    .form-status.ok {
+      display: block;
+      background: rgba(34,197,94,0.08);
+      border: 1px solid rgba(34,197,94,0.25);
+      color: #16a34a;
+    }
+    .form-status.err {
+      display: block;
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.2);
+      color: #dc2626;
+    }
+
+    /* captcha */
+    #captchaQ { font-weight: 600; color: var(--accent2); }
+
+    /* ════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════ */
+    footer {
+      background: var(--text); color: rgba(255,255,255,0.55);
+      padding: 3rem 5vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-brand { font-size: 1.1rem; font-weight: 700; color: var(--white); letter-spacing: -0.03em; }
+    .footer-brand span { color: var(--accent2); }
+    .footer-copy { font-size: 0.75rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.75rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-socials { display: flex; gap: 0.75rem; }
+    .footer-social {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.25s, background 0.25s, transform 0.25s var(--ease);
+    }
+    .footer-social:hover {
+      border-color: var(--accent2);
+      background: rgba(74,108,247,0.15);
+      transform: translateY(-2px);
+    }
+    .footer-social svg { width: 14px; height: 14px; stroke: rgba(255,255,255,0.6); transition: stroke 0.2s; }
+    .footer-social:hover svg { stroke: var(--white); }
+
+    /* ════════════════════════════════════════════
+       SIMPLELIGHTBOX OVERRIDES
+    ════════════════════════════════════════════ */
+    .sl-overlay { background: rgba(10,10,10,0.92) !important; }
+    .sl-wrapper .sl-close {
+      color: #fff !important; font-size: 2rem !important;
+      top: 1rem !important; right: 1rem !important;
+      opacity: 0.7; transition: opacity 0.2s;
+    }
+    .sl-wrapper .sl-close:hover { opacity: 1; }
+    .sl-wrapper .sl-navigation button {
+      color: #fff !important; font-size: 2rem !important;
+      opacity: 0.65; transition: opacity 0.2s;
+    }
+    .sl-wrapper .sl-navigation button:hover { opacity: 1; }
+    .sl-caption { font-family: 'Poppins', sans-serif !important; font-size: 0.82rem !important; letter-spacing: 0.04em; }
+
+    /* ════════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════════ */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-drawer { display: flex; }
+      .scrim { display: block; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-box { aspect-ratio: 3/2; }
+      .about-badge { right: 0.5rem; bottom: -1.5rem; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .gallery-card.wide { grid-column: span 2; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4.5rem 5vw; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-card.wide { grid-column: span 1; aspect-ratio: 4/3; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; }
+      .form-card { padding: 1.5rem; }
+      .about-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ──────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#hero" class="nav-brand">Rael<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#services">Services</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+  <button class="hamburger" id="ham" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="mobile-drawer" id="drawer">
+  <a href="#about"    class="mob">About</a>
+  <a href="#gallery"  class="mob">Gallery</a>
+  <a href="#services" class="mob">Services</a>
+  <a href="#contact"  class="mob">Contact</a>
+</div>
+
+<!-- ─── HERO ──────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Available for projects
+    </div>
+    <h1 class="hero-title">
+      Creating work<br>that <em>connects.</em>
+    </h1>
+    <p class="hero-sub">
+      Content creator, streamer &amp; builder — crafting digital experiences for audiences across Japan &amp; the US.
+    </p>
+    <div class="hero-actions">
+      <a href="#gallery" class="btn btn-dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 9 4-4 4 4 5-5 5 5"/></svg>
+        View Gallery
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Get in Touch
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- stats strip -->
+<div class="hero-stats">
+  <div class="stat reveal">
+    <span class="stat-num">7+</span>
+    <span class="stat-label">Years in Tech</span>
+  </div>
+  <div class="stat reveal d1">
+    <span class="stat-num">2</span>
+    <span class="stat-label">Live Platforms</span>
+  </div>
+  <div class="stat reveal d2">
+    <span class="stat-num">50+</span>
+    <span class="stat-label">Projects Shipped</span>
+  </div>
+  <div class="stat reveal d3">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Ideas in Progress</span>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─────────────────────────────────────── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-box">
+        <!--
+          REPLACE: add your photo below.
+          Remove the about-placeholder-inner div and add:
+          <img src="images/your-photo.jpg" alt="Rael" />
+        -->
+        <div class="about-placeholder-inner">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <span>YOUR PHOTO</span>
+        </div>
+      </div>
+      <div class="about-badge">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="badge-text">
+          <strong>Top Creator</strong>
+          <span>2024 Award</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <span class="section-tag reveal">About</span>
+      <h2 class="section-title reveal d1">The person<br>behind the work.</h2>
+      <p class="reveal d2">
+        <!-- REPLACE with your own bio -->
+        I'm Rael — a creator, builder, and tech enthusiast with roots in both sales and IT. I channel that energy into streaming, content production, and crafting digital tools that people actually love to use.
+      </p>
+      <p class="reveal d3">
+        Whether I'm building a custom PC rig, designing a website from scratch, or going live on Twitch, I bring the same obsessive attention to detail to everything I make.
+      </p>
+      <div class="about-chips reveal d4">
+        <span class="chip">Streaming</span>
+        <span class="chip">Content Creation</span>
+        <span class="chip">PC Builds</span>
+        <span class="chip">Web Dev</span>
+        <span class="chip">Music Production</span>
+        <span class="chip">Python</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ────────────────────────────────────── -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <span class="section-tag">Gallery</span>
+      <h2 class="section-title" style="margin-bottom:0">Selected Work</h2>
+    </div>
+    <div class="gallery-filter">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="content">Content</button>
+      <button class="filter-btn" data-filter="builds">Builds</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+    </div>
+  </div>
+
+  <!--
+  ══════════════════════════════════════════════════════
+  HOW TO UPDATE GALLERY IMAGES
+  ══════════════════════════════════════════════════════
+  1. Put image files in an "images/" folder next to index.html.
+  2. On each <a class="gallery-card">, update:
+       href="images/your-full.jpg"   ← full-size for lightbox
+  3. Inside, update:
+       <img src="images/your-thumb.jpg" alt="…" loading="lazy" />
+  4. Replace <div class="gallery-placeholder-tile">…</div> with the <img/>.
+  5. Set data-filter="content|builds|web" to match the filter buttons.
+  6. Add class="wide" to <a> for a 2-column wide card.
+  7. Copy/paste a whole <a class="gallery-card"> block to add more images.
+  ══════════════════════════════════════════════════════
+  -->
+  <div class="gallery-grid" id="galleryGrid">
+
+    <a href="images/photo1.jpg" class="gallery-card gallery wide reveal" data-filter="content" data-caption="Featured Content">
+      <div class="gallery-placeholder-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>images/photo1.jpg</span>
+      </div>
+      <div class="gallery-card-overlay"><span class="gallery-card-caption">Featured Content</span></div>
+      <div class="gallery-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </a>
+
+    <a href="images/photo2.jpg" class="gallery-card gallery reveal d1" data-filter="builds" data-caption="PC Build — Project Alpha">
+      <div class="gallery-placeholder-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>images/photo2.jpg</span>
+      </div>
+      <div class="gallery-card-overlay"><span class="gallery-card-caption">PC Build — Project Alpha</span></div>
+      <div class="gallery-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </a>
+
+    <a href="images/photo3.jpg" class="gallery-card gallery reveal d2" data-filter="web" data-caption="Web Project — Dashboard UI">
+      <div class="gallery-placeholder-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>images/photo3.jpg</span>
+      </div>
+      <div class="gallery-card-overlay"><span class="gallery-card-caption">Web Project — Dashboard UI</span></div>
+      <div class="gallery-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </a>
+
+    <a href="images/photo4.jpg" class="gallery-card gallery reveal d1" data-filter="content" data-caption="Stream Highlight">
+      <div class="gallery-placeholder-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>images/photo4.jpg</span>
+      </div>
+      <div class="gallery-card-overlay"><span class="gallery-card-caption">Stream Highlight</span></div>
+      <div class="gallery-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </a>
+
+    <a href="images/photo5.jpg" class="gallery-card gallery reveal d2" data-filter="builds" data-caption="Custom Workstation Build">
+      <div class="gallery-placeholder-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>images/photo5.jpg</span>
+      </div>
+      <div class="gallery-card-overlay"><span class="gallery-card-caption">Custom Workstation Build</span></div>
+      <div class="gallery-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </a>
+
+    <a href="images/photo6.jpg" class="gallery-card gallery wide reveal d3" data-filter="web" data-caption="Portfolio Redesign — 2024">
+      <div class="gallery-placeholder-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>images/photo6.jpg</span>
+      </div>
+      <div class="gallery-card-overlay"><span class="gallery-card-caption">Portfolio Redesign — 2024</span></div>
+      <div class="gallery-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ─── SERVICES ───────────────────────────────────── -->
+<section id="services">
+  <div style="max-width:1100px;margin:0 auto">
+    <span class="section-tag reveal">What I Do</span>
+    <h2 class="section-title reveal d1">How I can help you.</h2>
+    <div class="services-grid">
+
+      <div class="service-card reveal d1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Content Creation</h3>
+        <p>Short-form and long-form content for Instagram, YouTube Shorts, and Twitch — built around engagement and growth.</p>
+      </div>
+
+      <div class="service-card reveal d2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>Web Development</h3>
+        <p>Clean, fast, responsive websites built from scratch — no templates, no bloat, just code that performs.</p>
+      </div>
+
+      <div class="service-card reveal d3">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+        </div>
+        <h3>PC Builds</h3>
+        <p>Custom-specced machines for gaming, content creation, or workstation use — sourced, assembled, and cable-managed.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────── -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info-block">
+      <span class="section-tag reveal">Contact</span>
+      <h2 class="section-title reveal d1">Let's make<br>something great.</h2>
+      <p class="section-sub reveal d2" style="margin-bottom:2.5rem">Have a project idea, want to collaborate, or just want to say hello? Drop a message and I'll get back to you.</p>
+      <div class="contact-detail">
+        <div class="contact-item reveal d3">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          </div>
+          <div>
+            <div class="ci-label">Email</div>
+            <!-- REPLACE: your real email -->
+            <div class="ci-value">hello@yourdomain.com</div>
+          </div>
+        </div>
+        <div class="contact-item reveal d4">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div>
+            <div class="ci-label">Location</div>
+            <div class="ci-value">Tokyo, Japan</div>
+          </div>
+        </div>
+        <div class="contact-item reveal d5">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="ci-label">Response Time</div>
+            <div class="ci-value">Within 24 hours</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--
+    ══════════════════════════════════════════════════════
+    CONTACT FORM SETUP (Formspree — free, no backend)
+    ══════════════════════════════════════════════════════
+    1. Sign up at https://formspree.io
+    2. Create a form → copy the 8-char Form ID (e.g. xpzgkjqb)
+    3. Replace YOUR_FORMSPREE_ID in the fetch URL below
+    4. Deploy and submit a test — click Formspree's activation email
+    ══════════════════════════════════════════════════════
+    -->
+    <div class="form-card reveal d2">
+      <div id="formStatus" class="form-status" role="alert"></div>
+      <div id="contactForm">
+        <!-- Honeypot — invisible to humans, catches bots -->
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name *</label>
+            <input type="text" id="fname" name="firstName" placeholder="Jordan" required autocomplete="given-name"/>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lastName" placeholder="Smith" autocomplete="family-name"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="femail">Email Address *</label>
+          <input type="email" id="femail" name="email" placeholder="jordan@example.com" required autocomplete="email"/>
+        </div>
+        <div class="form-group">
+          <label for="fsubject">Subject</label>
+          <select id="fsubject" name="subject">
+            <option value="" disabled selected>Choose a topic…</option>
+            <option>Collaboration</option>
+            <option>PC Build Inquiry</option>
+            <option>Web Project</option>
+            <option>Content / Sponsorship</option>
+            <option>General Question</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fmessage">Message *</label>
+          <textarea id="fmessage" name="message" placeholder="Tell me about your project or idea…" required></textarea>
+        </div>
+        <!-- Math captcha -->
+        <div class="form-group">
+          <label>Human check: What is <span id="captchaQ"></span>? *</label>
+          <input type="number" id="captchaInput" placeholder="Your answer" required/>
+        </div>
+        <div class="form-footer">
+          <button type="button" class="btn btn-dark btn-submit" onclick="handleSubmit()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Message
+          </button>
+          <span class="form-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Spam-protected
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <div class="footer-brand">Rael<span>.</span></div>
+  <div class="footer-copy">© <span id="yr"></span> Jordan Rael. All rights reserved.</div>
+  <div class="footer-socials">
+    <a href="https://twitch.tv/yourhandle" class="footer-social" target="_blank" rel="noopener" aria-label="Twitch">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zM11 11V7M16 11V7"/></svg>
+    </a>
+    <a href="https://youtube.com/@yourhandle" class="footer-social" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+    </a>
+    <a href="https://instagram.com/yourhandle" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+    </a>
+  </div>
+</footer>
+
+<!-- SimpleLightbox JS (lightweight ~8 KB minified) -->
+<script src="https://cdn.jsdelivr.net/npm/simplelightbox@2.14.2/dist/simple-lightbox.min.js"></script>
+
+<script>
+/* ── Year ─────────────────────────────────── */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ── Navbar scroll ────────────────────────── */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('solid', window.scrollY > 50);
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* ── Mobile drawer ────────────────────────── */
+const ham   = document.getElementById('ham');
+const drawer= document.getElementById('drawer');
+const scrim = document.getElementById('scrim');
+const close = () => { ham.classList.remove('open'); drawer.classList.remove('open'); scrim.classList.remove('open'); };
+ham.addEventListener('click', () => {
+  const o = !drawer.classList.contains('open');
+  ham.classList.toggle('open', o); drawer.classList.toggle('open', o); scrim.classList.toggle('open', o);
+});
+scrim.addEventListener('click', close);
+document.querySelectorAll('.mob').forEach(l => l.addEventListener('click', close));
+
+/* ── Scroll reveal ────────────────────────── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── SimpleLightbox init ──────────────────── */
+const lightbox = new SimpleLightbox('.gallery', {
+  captions: true,
+  captionSelector: 'self',
+  captionType: 'data',
+  captionsData: 'caption',
+  captionPosition: 'bottom',
+  captionDelay: 200,
+  navText: ['&#8249;', '&#8250;'],
+  closeText: '&times;',
+  animationSpeed: 300,
+  fadeSpeed: 200,
+  overlay: true,
+  spinner: true,
+  history: false,
+});
+
+/* ── Gallery filter ───────────────────────── */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const f = this.dataset.filter;
+    document.querySelectorAll('.gallery-card').forEach(card => {
+      const match = f === 'all' || card.dataset.filter === f;
+      card.classList.toggle('hidden', !match);
+    });
+    // Re-init lightbox after filter
+    lightbox.refresh();
+  });
+});
+
+/* ── Math captcha ─────────────────────────── */
+let captchaAns = 0;
+(function() {
+  const a = Math.floor(Math.random()*9)+1, b = Math.floor(Math.random()*9)+1;
+  captchaAns = a + b;
+  document.getElementById('captchaQ').textContent = a + ' + ' + b;
+})();
+
+/* ── Contact form ─────────────────────────── */
+async function handleSubmit() {
+  const status = document.getElementById('formStatus');
+  const btn    = document.querySelector('.btn-submit');
+
+  // Honeypot
+  if (document.querySelector('input[name="_gotcha"]').value) return;
+
+  // Captcha
+  const ans = parseInt(document.getElementById('captchaInput').value, 10);
+  if (isNaN(ans) || ans !== captchaAns) {
+    showStatus('err', 'Incorrect answer — please try the human check again.'); return;
+  }
+
+  // Required fields
+  const req = ['fname','femail','fmessage'];
+  for (const id of req) {
+    if (!document.getElementById(id).value.trim()) {
+      showStatus('err', 'Please fill in all required fields.'); return;
+    }
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Sending…';
+
+  const payload = {
+    firstName: document.getElementById('fname').value.trim(),
+    lastName:  document.getElementById('lname').value.trim(),
+    email:     document.getElementById('femail').value.trim(),
+    subject:   document.getElementById('fsubject').value,
+    message:   document.getElementById('fmessage').value.trim(),
+  };
+
+  try {
+    /* REPLACE YOUR_FORMSPREE_ID with your actual Formspree form ID */
+    const res = await fetch('https://formspree.io/f/YOUR_FORMSPREE_ID', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) {
+      showStatus('ok', '✓ Message sent! I\'ll be in touch soon.');
+      ['fname','lname','femail','fmessage'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('fsubject').selectedIndex = 0;
+      document.getElementById('captchaInput').value = '';
+      const a2=Math.floor(Math.random()*9)+1, b2=Math.floor(Math.random()*9)+1;
+      captchaAns = a2+b2; document.getElementById('captchaQ').textContent = a2+' + '+b2;
+    } else {
+      const err = await res.json();
+      showStatus('err', err.error || 'Something went wrong. Please try again.');
+    }
+  } catch(e) {
+    showStatus('err', 'Network error. Check your connection and try again.');
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message';
+}
+
+function showStatus(type, msg) {
+  const s = document.getElementById('formStatus');
+  s.className = 'form-status ' + type;
+  s.textContent = msg;
+  s.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  setTimeout(() => { s.className = 'form-status'; s.textContent = ''; }, 7000);
+}
+</script>
+
+</body>
+</html>
